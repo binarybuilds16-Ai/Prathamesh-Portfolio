@@ -1,0 +1,69 @@
+import { NextResponse } from "next/server";
+import {
+  ADMIN_COOKIE_NAME,
+  createSessionToken,
+  getAdminCookieOptions,
+  isAdminAuthenticated,
+  verifyAdminPassword,
+} from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
+import { adminLoginSchema } from "@/lib/validation";
+
+export async function GET() {
+  const authenticated = await isAdminAuthenticated();
+  return NextResponse.json({
+    authenticated,
+    devHint:
+      process.env.NODE_ENV !== "production" && !process.env.ADMIN_PASSWORD
+        ? "Development default passphrase active (set ADMIN_PASSWORD in production)."
+        : undefined,
+  });
+}
+
+export async function POST(request: Request) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const rate = checkRateLimit(`admin-login:${ip}`, 8, 15 * 60 * 1000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many login attempts. Please wait before retrying." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      }
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  const parsed = adminLoginSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Passphrase required." }, { status: 400 });
+  }
+
+  if (!verifyAdminPassword(parsed.data.password)) {
+    return NextResponse.json(
+      { error: "Invalid passphrase." },
+      { status: 401 }
+    );
+  }
+
+  const token = createSessionToken();
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set(ADMIN_COOKIE_NAME, token, getAdminCookieOptions());
+  return res;
+}
+
+export async function DELETE() {
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set(ADMIN_COOKIE_NAME, "", {
+    ...getAdminCookieOptions(),
+    maxAge: 0,
+  });
+  return res;
+}

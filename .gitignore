@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+data/cms-store.json
+playwright-report/
+test-results/
+.DS_Store
+*.log
+*.tsbuildinfo
