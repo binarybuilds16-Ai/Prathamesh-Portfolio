@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="silver" x2="1" y2="1">
+      <stop stop-color="#747eb7"/><stop offset=".42" stop-color="#eef0ff"/><stop offset=".68" stop-color="#9ca9ff"/><stop offset="1" stop-color="#636bb5"/>
+    </linearGradient>
+    <linearGradient id="copper" x2="1" y2="1">
+      <stop stop-color="#aa624b"/><stop offset=".52" stop-color="#ffe0ae"/><stop offset="1" stop-color="#bd7859"/>
+    </linearGradient>
+    <linearGradient id="crystal" x2="1" y2="1">
+      <stop stop-color="#dce3ff"/><stop offset=".48" stop-color="#7285fc"/><stop offset="1" stop-color="#2c327f"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="300" cy="300" rx="205" ry="104" transform="rotate(36 300 300)" fill="none" stroke="url(#silver)" stroke-width="9"/>
+  <ellipse cx="300" cy="300" rx="225" ry="77" transform="rotate(-32 300 300)" fill="none" stroke="url(#copper)" stroke-width="7"/>
+  <path d="m300 182 104 61 22 105-126 73-113-73 14-103z" fill="url(#crystal)" stroke="#9babff" stroke-width="2"/>
+  <path d="m300 182 32 92-131-29zm32 92 94 74-126 73zm-145 74 145-74-32 147z" fill="#8193ff" opacity=".72"/>
+  <path d="m332 274 72-31 22 105zm-32 147-113-73 145-74z" fill="#283d96" opacity=".55"/>
+  <path d="M97 416a225 77-32 0 0 406-232" fill="none" stroke="url(#copper)" stroke-width="7" opacity=".35"/>
+  <g fill="#e7ebff"><circle cx="156" cy="414" r="10"/><circle cx="470" cy="229" r="12"/><circle cx="418" cy="438" r="8"/></g>
+</svg>

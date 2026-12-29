@@ -414,7 +414,7 @@ export function ResumeBuilder({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--accent-hover)]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)]"
             >
               <Printer className="h-4 w-4" aria-hidden="true" />
               Save ATS-Friendly PDF

@@ -18,14 +18,17 @@ export function Navbar({ displayName, navLinks }: NavbarProps) {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const open = openPath === pathname;
-  const visibleLinks = navLinks.filter((item) => item.visible).flatMap((item) => {
-    const href = sanitizeHref(item.href);
-    return href ? [{ ...item, href }] : [];
-  });
+  const visibleLinks = navLinks
+    .filter((item) => item.visible)
+    .flatMap((item) => {
+      const href = sanitizeHref(item.href);
+      return href ? [{ ...item, href }] : [];
+    });
 
   function renderLinks() {
     return visibleLinks.map(({ href, label }) => {
-      const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+      const active =
+        pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
       return (
         <Link
           key={href}
@@ -42,7 +45,7 @@ export function Navbar({ displayName, navLinks }: NavbarProps) {
 
   return (
     <header
-      className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface-elevated)] backdrop-blur-xl"
+      className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface-elevated)]"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpenPath(null);
@@ -56,13 +59,23 @@ export function Navbar({ displayName, navLinks }: NavbarProps) {
           onClick={() => setOpenPath(null)}
           className="mr-auto flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text-primary)]"
         >
-          <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-md bg-[#204a38] text-[10px] tracking-wider text-[#f5f5e8]">
-            {displayName.split(/\s+/).map((word) => word[0]).slice(0, 2).join("")}
+          <span
+            aria-hidden="true"
+            className="grid size-8 shrink-0 place-items-center rounded-md bg-[#344bb8] text-[10px] tracking-wider text-[#f5f5e8]"
+          >
+            {displayName
+              .split(/\s+/)
+              .map((word) => word[0])
+              .slice(0, 2)
+              .join("")}
           </span>
           <span>{displayName}</span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center lg:flex">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center lg:flex"
+        >
           {renderLinks()}
         </nav>
 
@@ -76,7 +89,11 @@ export function Navbar({ displayName, navLinks }: NavbarProps) {
           aria-label={open ? "Close menu" : "Open menu"}
           className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--border)] text-[var(--text-primary)] lg:hidden"
         >
-          {open ? <X size={17} aria-hidden="true" /> : <Menu size={17} aria-hidden="true" />}
+          {open ? (
+            <X size={17} aria-hidden="true" />
+          ) : (
+            <Menu size={17} aria-hidden="true" />
+          )}
         </button>
       </div>
 

@@ -16,7 +16,7 @@ function getSessionSecret(): string {
 
 export function verifyAdminPassword(candidate: string): boolean {
   const configured = process.env.ADMIN_PASSWORD;
-  // In production, require ADMIN_PASSWORD (or Supabase Auth) to be explicitly configured
+  // In production, require ADMIN_PASSWORD to be explicitly configured
   const expected =
     configured && configured.length > 0
       ? configured

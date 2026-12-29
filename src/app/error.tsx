@@ -24,7 +24,7 @@ export default function ErrorPage({
         <button
           type="button"
           onClick={reset}
-          className="rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-medium text-white transition hover:bg-[var(--accent-hover)]"
+          className="rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-medium text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)]"
         >
           Try again
         </button>

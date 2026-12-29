@@ -55,7 +55,7 @@ export function BinaryBuildsShowcase({
                         isReleased
                           ? "bg-[var(--success)]"
                           : isWip
-                            ? "status-dot-live bg-[var(--accent)]"
+                            ? "bg-[var(--accent)]"
                             : "bg-[var(--text-muted)]"
                       }`}
                     />

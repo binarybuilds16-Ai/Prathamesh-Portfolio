@@ -125,11 +125,11 @@ export function CareerTimeline() {
                 key={m.id}
                 type="button"
                 onClick={() => setSelectedId(m.id)}
-                className="group relative z-10 flex flex-1 flex-col items-center gap-2 text-center focus:outline-none"
+                className="group relative z-10 flex flex-1 flex-col items-center gap-2 rounded-md text-center"
                 aria-pressed={isActive}
               >
                 <span
-                  className={`h-3.5 w-3.5 rounded-full border-2 transition-all duration-300 ${
+                  className={`h-3.5 w-3.5 rounded-full border-2 transition-[transform,scale,background-color,border-color,box-shadow] duration-300 ${
                     isActive
                       ? "scale-125 border-[var(--accent)] bg-[var(--accent)] ring-4 ring-[var(--accent-soft)]"
                       : "border-[var(--border-strong)] bg-[var(--bg)] group-hover:border-[var(--accent)]"

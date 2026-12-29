@@ -56,7 +56,7 @@ export function ThemeToggle() {
       onClick={cycleTheme}
       aria-label={`${label}. Click to switch color theme.`}
       title={label}
-      className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--border)] text-[var(--text-primary)] transition hover:bg-[var(--alt)]"
+      className="theme-control grid size-10 shrink-0 place-items-center rounded-full border border-[var(--border)] text-[var(--text-primary)] transition hover:bg-[var(--alt)]"
     >
       <Icon size={16} aria-hidden="true" />
     </button>

@@ -342,15 +342,13 @@ export function AdminDashboard({
           )}
           <button
             type="submit"
-            className="w-full rounded-full bg-[var(--accent)] py-2.5 text-sm font-medium text-white transition hover:bg-[var(--accent-hover)]"
+            className="w-full rounded-full bg-[var(--accent)] py-2.5 text-sm font-medium text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)]"
           >
             Sign in
           </button>
           <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
             Set <code>ADMIN_PASSWORD</code> and <code>ADMIN_SESSION_SECRET</code>{" "}
-            in environment variables for production, or connect Supabase Auth
-            with MFA enabled (migration included in{" "}
-            <code>supabase/migrations/0001_initial_schema.sql</code>).
+            in environment variables for production.
           </p>
         </form>
       </div>
@@ -425,7 +423,7 @@ export function AdminDashboard({
               }}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 activeTab === tab.key
-                  ? "bg-[var(--accent)] text-white"
+                  ? "bg-[var(--accent)] text-[var(--accent-on)]"
                   : "border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -525,7 +523,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={saveProfile}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-on)]"
               >
                 <Save className="h-3.5 w-3.5" aria-hidden="true" />
                 Save Profile
@@ -549,7 +547,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={saveSettings}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-on)]"
               >
                 <Save className="h-3.5 w-3.5" aria-hidden="true" />
                 Save Settings
@@ -577,7 +575,7 @@ export function AdminDashboard({
               </p>
               <a
                 href="/api/admin/backup"
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2 text-xs font-medium text-white"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2 text-xs font-medium text-[var(--accent-on)]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 Download Backup JSON
@@ -699,7 +697,7 @@ export function AdminDashboard({
                       )
                     );
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-on)]"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   Add Entry
@@ -723,7 +721,7 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={saveEditedItem}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-1.5 text-xs font-medium text-white"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-1.5 text-xs font-medium text-[var(--accent-on)]"
                       >
                         <Save className="h-3.5 w-3.5" aria-hidden="true" />
                         Save Entry

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/albert-sans";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource-variable/newsreader/wght.css";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import "./globals.css";
+import "./story.css";
 import { readStore } from "@/lib/cms-store";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -19,8 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${profile.displayName}`,
     },
     description: siteSettings.siteDescription,
+    icons: { shortcut: "/icon.svg" },
     metadataBase: new URL(
-      siteSettings.canonicalBaseUrl || "https://prathameshsalunkhe.vercel.app"
+      siteSettings.canonicalBaseUrl || "https://prathameshsalunkhe.vercel.app",
     ),
     openGraph: {
       type: "website",
@@ -95,7 +97,9 @@ export default async function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="flex min-h-screen flex-col antialiased">

@@ -5,11 +5,11 @@ Production-ready portfolio, interactive résumé builder, Binary Builds showcase
 ## Tech Stack
 
 - **Framework**: Next.js 15 (App Router) + TypeScript
-- **Styling**: Tailwind CSS v4 with Apple-inspired light / dark / system color tokens (`color-scheme` + `light-dark()`)
-- **UI & Motion**: Lucide icons, Motion (`prefers-reduced-motion` aware)
+- **Styling**: Tailwind CSS v4 with light, dark, and system themes. The palette uses midnight `#151629`, cobalt `#344BB8`, and warm paper `#F6F0E8`.
+- **UI & Motion**: Lucide icons, native CSS scroll timelines, and on-demand Three.js. The homepage provides chapter controls, a static poster, and a reduced-motion step mode.
 - **Validation**: Zod + React Hook Form
-- **Data / CMS**: Dual-mode store — ready for **Supabase PostgreSQL, Auth & Storage** (`supabase/migrations/0001_initial_schema.sql`), with a zero-config local JSON fallback (`data/cms-store.json`) for instant local operation
-- **Testing & CI**: Vitest, Playwright, GitHub Actions
+- **Data / CMS**: File-backed CMS at `data/cms-store.json`. The Supabase migration is available for a future database integration.
+- **Testing & CI**: Vitest, Playwright with axe-core, GitHub Actions
 
 ## Local Development
 
@@ -24,14 +24,14 @@ Visit `http://localhost:3000`.
 ### Admin Dashboard (`/admin`)
 
 - In local development when `ADMIN_PASSWORD` is unset, the temporary passphrase is `admin-dev-2026`.
-- In production, you **must** set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` (or connect Supabase Auth with owner allowlist + MFA).
+- In production, you **must** set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`.
 
 ## Scripts
 
 - `pnpm typecheck` — TypeScript strict check
 - `pnpm test` — Vitest content integrity & security unit tests
 - `pnpm build` — Production Next.js build
-- `pnpm test:e2e` — Playwright smoke tests
+- `pnpm test:e2e` — Playwright smoke, interaction, and accessibility tests against the running app at port 3000 (override with `PLAYWRIGHT_BASE_URL`)
 
 ## Content Integrity Rules
 

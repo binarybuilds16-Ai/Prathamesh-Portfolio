@@ -6,14 +6,6 @@ import type { CmsCollectionKey, CmsStore, ContactEnquiry } from "@/types/portfol
 const STORE_DIR = path.join(process.cwd(), "data");
 const STORE_PATH = path.join(STORE_DIR, "cms-store.json");
 
-export function isSupabaseConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-  );
-}
-
 async function ensureStoreFile(): Promise<void> {
   try {
     await fs.access(STORE_PATH);

@@ -26,15 +26,18 @@ export function CredentialsShowcase({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter certifications">
+      <div
+        className="flex flex-wrap gap-1.5"
+        role="group"
+        aria-label="Filter certifications"
+      >
         {FILTER_GROUPS.map((g) => {
           const active = group === g.key;
           return (
             <button
               key={g.key}
               type="button"
-              role="tab"
-              aria-selected={active}
+              aria-pressed={active}
               onClick={() => setGroup(g.key)}
               className={`editorial-btn px-3.5 py-1.5 text-xs ${
                 active ? "editorial-btn-main" : ""

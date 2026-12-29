@@ -1,4 +1,4 @@
-# Deployment Guide (GitHub + Vercel + Supabase)
+# Deployment Guide (GitHub + Vercel)
 
 ## 1. Deploy to Vercel (Free Tier)
 
@@ -10,12 +10,6 @@
    - `NEXT_PUBLIC_SITE_URL` — your Vercel URL (e.g. `https://prathameshsalunkhe.vercel.app`)
 4. Deploy. Verify `/api/health` returns `{"status":"ok"}`.
 
-## 2. Connect Supabase (Recommended for Persistent Cloud CMS)
+## 2. CMS persistence
 
-> Note: On serverless platforms like Vercel, local filesystem writes (`data/cms-store.json`) are ephemeral. Connect Supabase before using `/admin` for permanent production edits.
-
-1. Create a free Supabase project.
-2. Run `supabase/migrations/0001_initial_schema.sql` in the SQL Editor.
-3. Create your owner account in Supabase Auth and **enable MFA (TOTP)**.
-4. Insert your Auth user UUID into `public.admin_users`.
-5. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to Vercel environment variables.
+The app uses a local JSON store. To retain CMS edits and contact submissions, run the app with a writable persistent volume for `data/`. Vercel's serverless filesystem cannot provide this persistence. The included Supabase migration is a starting point for a future runtime integration.
