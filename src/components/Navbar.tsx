@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { sanitizeHref } from "@/lib/validation";
 import type { NavLinkConfig } from "@/types/portfolio";
 
 interface NavbarProps {
@@ -14,98 +15,81 @@ interface NavbarProps {
 
 export function Navbar({ displayName, navLinks }: NavbarProps) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const open = openPath === pathname;
+  const visibleLinks = navLinks.filter((item) => item.visible).flatMap((item) => {
+    const href = sanitizeHref(item.href);
+    return href ? [{ ...item, href }] : [];
+  });
 
-  const visibleLinks = navLinks.filter((l) => l.visible);
-  const primaryLinks = [
-    { label: "About", href: "/about" },
-    { label: "Experience", href: "/experience" },
-    { label: "Research", href: "/research" },
-    { label: "Binary Builds", href: "/ventures" },
-    { label: "Résumé", href: "/resume" },
-    { label: "Contact", href: "/contact" },
-  ];
+  function renderLinks() {
+    return visibleLinks.map(({ href, label }) => {
+      const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+      return (
+        <Link
+          key={href}
+          href={href}
+          aria-current={pathname === href ? "page" : undefined}
+          onClick={() => setOpenPath(null)}
+          className={`rounded-md px-2 py-2 text-sm transition hover:bg-[var(--alt)] ${active ? "font-semibold text-[var(--accent)]" : "text-[var(--text-secondary)]"}`}
+        >
+          {label}
+        </Link>
+      );
+    });
+  }
 
   return (
     <header
-      className="sticky top-0 z-50 border-b border-[var(--border)] text-[13px]"
-      style={{
-        backgroundColor: "var(--surface-elevated)",
-        backdropFilter: "saturate(180%) blur(20px)",
-        WebkitBackdropFilter: "saturate(180%) blur(20px)",
+      className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface-elevated)] backdrop-blur-xl"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpenPath(null);
+          menuButton.current?.focus();
+        }
       }}
     >
-      <div className="editorial-wrap flex items-center justify-between gap-3 py-3">
+      <div className="editorial-wrap flex min-h-16 items-center gap-2">
         <Link
           href="/"
-          className="font-semibold tracking-tight text-[var(--text-primary)]"
+          onClick={() => setOpenPath(null)}
+          className="mr-auto flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text-primary)]"
         >
-          {displayName}
+          <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-md bg-[#204a38] text-[10px] tracking-wider text-[#f5f5e8]">
+            {displayName.split(/\s+/).map((word) => word[0]).slice(0, 2).join("")}
+          </span>
+          <span>{displayName}</span>
         </Link>
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-5 md:flex"
-        >
-          {primaryLinks.map((item) => {
-            const active = pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={
-                  active
-                    ? "font-medium text-[var(--accent)]"
-                    : "text-[var(--text-primary)] opacity-85 transition hover:opacity-100"
-                }
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-          <ThemeToggle />
+        <nav aria-label="Primary navigation" className="hidden items-center lg:flex">
+          {renderLinks()}
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-primary)]"
-          >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
+        <ThemeToggle />
+        <button
+          ref={menuButton}
+          type="button"
+          onClick={() => setOpenPath(open ? null : pathname)}
+          aria-expanded={open}
+          aria-controls="compact-navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--border)] text-[var(--text-primary)] lg:hidden"
+        >
+          {open ? <X size={17} aria-hidden="true" /> : <Menu size={17} aria-hidden="true" />}
+        </button>
       </div>
 
-      {open && (
-        <nav
-          aria-label="Mobile navigation"
-          className="border-t border-[var(--border)] bg-[var(--bg)] px-[6vw] py-4 md:hidden"
-        >
-          <div className="grid grid-cols-2 gap-2.5">
-            {visibleLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-2 py-1.5 text-sm text-[var(--text-primary)] hover:bg-[var(--alt)]"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link
-              href="/admin"
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-2 py-1.5 text-sm text-[var(--text-secondary)] hover:bg-[var(--alt)]"
-            >
-              Admin
-            </Link>
-          </div>
-        </nav>
-      )}
+      <nav
+        id="compact-navigation"
+        aria-label="Primary navigation"
+        hidden={!open}
+        className="border-t border-[var(--border)] bg-[var(--bg)] lg:hidden"
+      >
+        <div className="editorial-wrap grid max-h-[70dvh] grid-cols-2 gap-1 overflow-y-auto py-3 sm:grid-cols-4">
+          {renderLinks()}
+        </div>
+      </nav>
     </header>
   );
 }
