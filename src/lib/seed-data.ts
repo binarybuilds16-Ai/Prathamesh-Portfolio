@@ -223,7 +223,7 @@ export const INITIAL_SEED_DATA: CmsStore = {
       summary:
         "Investigation of green, mucilage-mediated synthesis and optimization strategies for zinc oxide (ZnO) nanoparticles derived from Ocimum basilicum L. seeds, alongside biological evaluation and quality perspectives.",
       abstract:
-        "A detailed public abstract can be added and published through the Admin Dashboard once approved for public release.",
+        "A detailed public abstract will be added once approved for public release.",
       methodology:
         "Detailed experimental parameters, characterization workflows, and optimization matrices are maintained in the private research archive until explicit public release.",
       findings:
@@ -256,7 +256,7 @@ export const INITIAL_SEED_DATA: CmsStore = {
       abstract:
         "Public summary aligned with published journal and patent office publication records. Full laboratory dataset remains private until explicitly approved.",
       methodology:
-        "Experimental extraction and characterization notes are managed privately via the Admin Dashboard.",
+        "Experimental extraction and characterization notes are kept private until formally approved for publication.",
       findings:
         "Unpublished granular laboratory findings remain private by default until approved.",
       findingsPublished: false,
@@ -286,7 +286,7 @@ export const INITIAL_SEED_DATA: CmsStore = {
       abstract:
         "Structured comparative study assessing marketed topical formulations. Detailed experimental tables remain unpublished until explicitly approved.",
       methodology:
-        "Quality evaluation parameters and protocol documentation can be published from the Admin Dashboard once finalized for public view.",
+        "Quality evaluation parameters and protocol documentation will be published once finalized for public view.",
       findings:
         "Unpublished research findings remain private by default until explicitly approved.",
       findingsPublished: false,
@@ -830,7 +830,7 @@ export const INITIAL_SEED_DATA: CmsStore = {
       category: "Conference",
       period: "Ongoing",
       summary:
-        "Regular participation in scientific conferences, regulatory webinars, and technical workshops. Individual event certificates can be added via the Admin Dashboard once uploaded.",
+        "Regular participation in scientific conferences, regulatory webinars, and technical workshops. Individual event certificates are kept private until verified and published.",
       highlights: [
         "Continuous learning across ICH-GCP updates, data integrity enforcement, QbD, and digital technologies in pharma.",
       ],

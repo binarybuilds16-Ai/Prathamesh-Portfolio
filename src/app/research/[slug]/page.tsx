@@ -74,7 +74,7 @@ export default async function ResearchDetailPage({
             </h2>
             <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">
               {project.methodology ||
-                "Detailed methodology can be published from the Admin Dashboard."}
+                "Detailed methodology will be published once approved for public release."}
             </p>
           </article>
 
@@ -98,8 +98,7 @@ export default async function ResearchDetailPage({
               <div className="mt-4 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)] p-5 text-sm text-[var(--text-secondary)]">
                 Unpublished research findings are intentionally kept private by
                 default to protect scientific integrity and ongoing publication
-                workflows. They can be approved and published directly from the
-                Admin Dashboard.
+                workflows until formally approved for public release.
               </div>
             )}
           </article>

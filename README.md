@@ -1,37 +1,32 @@
-# Prathamesh Salunkhe — Personal Portfolio & Professional Platform
+# Prathamesh Salunkhe — Digital Résumé & Portfolio
 
-Production-ready portfolio, interactive résumé builder, Binary Builds showcase, and private CMS dashboard for **Prathamesh Dattatraya Salunkhe** (`Clinical Research – Trainee`, Bliss GVS Pharma Ltd.; `M.Pharm – Pharmaceutical Quality Assurance`).
+A fast, zero-backend digital résumé, interactive 7-variant CV builder, Binary Builds showcase, and research portfolio for **Prathamesh Dattatraya Salunkhe** (`Clinical Research – Trainee`, Bliss GVS Pharma Ltd.; `M.Pharm – Pharmaceutical Quality Assurance`).
+
+Content is maintained directly in code (`src/lib/seed-data.ts`) via Git / coding agents—no admin panel, database, or environment secrets required.
 
 ## Tech Stack
 
 - **Framework**: Next.js 15 (App Router) + TypeScript
-- **Styling**: Tailwind CSS v4 with light, dark, and system themes. The palette uses midnight `#151629`, cobalt `#344BB8`, and warm paper `#F6F0E8`.
-- **UI & Motion**: Lucide icons, native CSS scroll timelines, and on-demand Three.js. The homepage provides chapter controls, a static poster, and a reduced-motion step mode.
-- **Validation**: Zod + React Hook Form
-- **Data / CMS**: File-backed CMS at `data/cms-store.json`. The Supabase migration is available for a future database integration.
-- **Testing & CI**: Vitest, Playwright with axe-core, GitHub Actions
+- **Styling**: Tailwind CSS v4 with dual light / dark / system color tokens (`color-scheme` + `light-dark()`)
+- **Typography**: Self-hosted `@fontsource-variable` (Newsreader, Inter, JetBrains Mono)
+- **3D & Motion**: Lazy-loaded Three.js WebGL2 centerpiece + compositor-only CSS scroll animations (`prefers-reduced-motion` aware)
+- **Testing & CI**: Vitest, Playwright + `@axe-core/playwright`, GitHub Actions
 
 ## Local Development
 
 ```bash
 pnpm install
-cp .env.example .env.local
 pnpm dev
 ```
 
 Visit `http://localhost:3000`.
-
-### Admin Dashboard (`/admin`)
-
-- In local development when `ADMIN_PASSWORD` is unset, the temporary passphrase is `admin-dev-2026`.
-- In production, you **must** set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`.
 
 ## Scripts
 
 - `pnpm typecheck` — TypeScript strict check
 - `pnpm test` — Vitest content integrity & security unit tests
 - `pnpm build` — Production Next.js build
-- `pnpm test:e2e` — Playwright smoke, interaction, and accessibility tests against the running app at port 3000 (override with `PLAYWRIGHT_BASE_URL`)
+- `pnpm test:e2e` — Playwright smoke & runway tests
 
 ## Content Integrity Rules
 
@@ -41,4 +36,4 @@ Visit `http://localhost:3000`.
 - Keep **patent publications** clearly labeled as published (not claimed as granted).
 - Only use **user-provided photographs** for personal identity.
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) and [SECURITY.md](./SECURITY.md) for hosting and hardening instructions.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) and [SECURITY.md](./SECURITY.md) for hosting and security headers.

@@ -182,8 +182,7 @@ export default async function ProjectDetailPage({
             ) : (
               <p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
                 Public repository and live deployment links are not yet published
-                for this {project.status.toLowerCase()} project. They can be
-                added from the Admin Dashboard once live.
+                for this {project.status.toLowerCase()} project.
               </p>
             )}
           </div>

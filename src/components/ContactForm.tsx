@@ -3,15 +3,17 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Send } from "lucide-react";
+import { Check, CheckCircle2, Copy, Mail } from "lucide-react";
 import { contactEnquirySchema } from "@/lib/validation";
 import type { z } from "zod";
 
 type FormValues = z.infer<typeof contactEnquirySchema>;
 
+const RECIPIENT_EMAIL = "salunkheprathamesh.work@gmail.com";
+
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [serverError, setServerError] = useState("");
+  const [status, setStatus] = useState<"idle" | "ready">("idle");
+  const [copied, setCopied] = useState(false);
 
   const {
     register,
@@ -30,47 +32,82 @@ export function ContactForm() {
     },
   });
 
-  const onSubmit = async (values: FormValues) => {
-    setStatus("submitting");
-    setServerError("");
+  const onSubmit = (values: FormValues) => {
+    const bodyLines = [
+      `Hi Prathamesh,`,
+      ``,
+      values.message,
+      ``,
+      `—`,
+      `Name: ${values.name}`,
+      `Email: ${values.email}`,
+      values.organization ? `Organization: ${values.organization}` : "",
+    ].filter(Boolean);
+
+    const mailtoUrl = `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(
+      values.subject
+    )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
+    window.location.href = mailtoUrl;
+    setStatus("ready");
+  };
+
+  const copyEmail = async () => {
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const data = (await res.json()) as { error?: string };
-      if (!res.ok) {
-        setStatus("error");
-        setServerError(data.error || "Unable to send your message right now.");
-        return;
-      }
-      setStatus("success");
-      reset();
+      await navigator.clipboard.writeText(RECIPIENT_EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      setStatus("error");
-      setServerError("Network error. Please try again or email directly.");
+      // Clipboard may be restricted
     }
   };
 
-  if (status === "success") {
+  if (status === "ready") {
     return (
       <div className="card-surface rounded-3xl p-8 text-center">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--success)]" aria-hidden="true" />
+        <CheckCircle2
+          className="mx-auto h-10 w-10 text-[var(--success)]"
+          aria-hidden="true"
+        />
         <h2 className="mt-4 text-xl font-semibold text-[var(--text-primary)]">
-          Message received
+          Email draft opened
         </h2>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">
-          Thank you for reaching out. Your enquiry has been saved securely in the
-          Admin Dashboard inbox and I will respond as soon as possible.
+          Your message has been prepared in your default email app addressed to{" "}
+          <span className="font-medium text-[var(--text-primary)]">
+            {RECIPIENT_EMAIL}
+          </span>
+          . If no email app opened, copy the address below.
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 rounded-full border border-[var(--border-strong)] px-5 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]"
-        >
-          Send another message
-        </button>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-medium text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)]"
+          >
+            {copied ? (
+              <>
+                <Check className="h-4 w-4" aria-hidden="true" />
+                Copied email
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4" aria-hidden="true" />
+                Copy email address
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              reset();
+              setStatus("idle");
+            }}
+            className="rounded-full border border-[var(--border-strong)] px-5 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]"
+          >
+            Compose another
+          </button>
+        </div>
       </div>
     );
   }
@@ -81,18 +118,6 @@ export function ContactForm() {
       noValidate
       className="card-surface space-y-5 rounded-3xl p-6 sm:p-8"
     >
-      {/* Honeypot field hidden from human users */}
-      <div className="sr-only" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input
-          id="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          {...register("website")}
-        />
-      </div>
-
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label
@@ -212,26 +237,16 @@ export function ContactForm() {
         )}
       </div>
 
-      {status === "error" && serverError && (
-        <div
-          role="alert"
-          className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-700 dark:text-red-300"
-        >
-          {serverError}
-        </div>
-      )}
-
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-[var(--text-muted)]">
-          Protected with server-side validation, rate limiting, and honeypot spam filtering.
+          Opens directly in your email app — no third-party form storage.
         </p>
         <button
           type="submit"
-          disabled={status === "submitting"}
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-medium text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-medium text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)]"
         >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          {status === "submitting" ? "Sending..." : "Send message"}
+          <Mail className="h-4 w-4" aria-hidden="true" />
+          Open email draft
         </button>
       </div>
     </form>

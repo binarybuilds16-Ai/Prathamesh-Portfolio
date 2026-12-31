@@ -8,9 +8,6 @@ import "./story.css";
 import { readStore } from "@/lib/cms-store";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { PageViewTracker } from "@/components/PageViewTracker";
-
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { siteSettings, profile } = await readStore();
@@ -114,7 +111,6 @@ export default async function RootLayout({
           displayName={profile.displayName}
           navLinks={siteSettings.navLinks}
         />
-        <PageViewTracker />
         <main id="main-content" tabIndex={-1} className="flex-1">
           {children}
         </main>

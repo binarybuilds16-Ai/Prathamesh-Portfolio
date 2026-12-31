@@ -44,7 +44,7 @@ export default async function GalleryPage() {
                     aria-hidden="true"
                   />
                   <p className="mt-2.5 text-xs font-medium text-[var(--text-secondary)]">
-                    Awaiting user upload via /admin
+                    Photo coming soon
                   </p>
                 </div>
               )}

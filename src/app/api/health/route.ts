@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
-import { getStorageMode } from "@/lib/cms-store";
 
 export async function GET() {
   return NextResponse.json({
     status: "ok",
-    mode: getStorageMode(),
+    mode: "digital-resume",
     timestamp: new Date().toISOString(),
   });
 }

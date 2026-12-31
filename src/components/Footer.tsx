@@ -19,7 +19,7 @@ export function Footer({ profile }: FooterProps) {
           <Link href="/ventures" className="hover:text-[var(--text-primary)]">Binary Builds</Link>
           <Link href="/resume" className="hover:text-[var(--text-primary)]">Résumé</Link>
           <Link href="/gallery" className="hover:text-[var(--text-primary)]">Gallery</Link>
-          <Link href="/admin" className="hover:text-[var(--text-primary)]">Admin</Link>
+          <Link href="/contact" className="hover:text-[var(--text-primary)]">Contact</Link>
         </div>
       </div>
     </footer>

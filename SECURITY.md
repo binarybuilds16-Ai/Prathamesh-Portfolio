@@ -1,9 +1,7 @@
 # Security & Privacy Posture
 
-- **HTTP Security Headers**: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, and a strict `Content-Security-Policy` configured in `next.config.ts`.
-- **Owner-Only Admin**: `/admin` and `/api/admin/**` enforce HMAC-SHA256 signed `HttpOnly`, `SameSite=Lax`, `Secure` (prod) cookies with `crypto.timingSafeEqual` passphrase comparison and rate limiting.
-- **Supabase migration**: For a future database integration, `supabase/migrations/0001_initial_schema.sql` enables Row Level Security (RLS) on every table — public reads are restricted to `published = true` rows; writes require membership in `public.admin_users`.
-- **Input Safety**: All contact enquiries, profile edits, and URLs are validated with Zod (`src/lib/validation.ts`). Markdown renders into React nodes with no `dangerouslySetInnerHTML`.
-- **Abuse Protection**: Contact form includes a hidden honeypot field and per-IP rate limiting.
+- **Zero Backend Attack Surface**: No admin panel, no login sessions, no database, no file writes, and no client-side analytics trackers. All content lives in version-controlled code (`src/lib/seed-data.ts`).
+- **HTTP Security Headers**: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, and strict `Content-Security-Policy` (`connect-src 'self'`, `'unsafe-eval'` removed in production) configured in `next.config.ts` and `vercel.json`.
+- **Safe Rendering**: All external links are sanitized via `sanitizeHref()`, JSON-LD is escaped via `safeJsonLd()`, and Markdown renders into React elements without `dangerouslySetInnerHTML`.
 - **Privacy Defaults**: No residential address, private phone number, confidential clinical trial data, participant data, or unverified CGPA values are published.
-- **Backups**: Export full JSON backups from `/admin` → Backup tab before major edits.
+- **Contact Privacy**: `/contact` composes an email draft directly in the visitor's email client—no third-party form collection.

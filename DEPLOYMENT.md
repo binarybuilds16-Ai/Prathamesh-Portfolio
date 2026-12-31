@@ -1,15 +1,10 @@
 # Deployment Guide (GitHub + Vercel)
 
-## 1. Deploy to Vercel (Free Tier)
+## Zero-Config Production Deployment
 
-1. Push this repository to GitHub.
-2. Import the repository into Vercel (`New Project`).
-3. Set environment variables in Vercel Project Settings:
-   - `ADMIN_PASSWORD` — strong unique passphrase (required in production)
-   - `ADMIN_SESSION_SECRET` — random 64-character hex string
-   - `NEXT_PUBLIC_SITE_URL` — your Vercel URL (e.g. `https://prathameshsalunkhe.vercel.app`)
-4. Deploy. Verify `/api/health` returns `{"status":"ok"}`.
-
-## 2. CMS persistence
-
-The app uses a local JSON store. To retain CMS edits and contact submissions, run the app with a writable persistent volume for `data/`. Vercel's serverless filesystem cannot provide this persistence. The included Supabase migration is a starting point for a future runtime integration.
+1. Push updates to `main` on `https://github.com/binarybuilds16-Ai/Prathamesh-Portfolio`.
+2. Vercel automatically builds and deploys the site from `main`.
+3. Optional environment variable in Vercel Project Settings:
+   - `NEXT_PUBLIC_SITE_URL` — canonical URL (e.g. `https://prathamesh-portfolio-psi-swart.vercel.app`)
+4. No database, auth secrets, or admin configuration are required.
+5. Verify `/api/health` returns `{"status":"ok","mode":"digital-resume"}`.

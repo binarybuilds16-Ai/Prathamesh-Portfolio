@@ -29,7 +29,7 @@ export default async function CertificationsPage() {
       <PageHeader
         eyebrow="Credentials & Training"
         title="Certifications & Registration"
-        description="Verified certifications and professional training records. Credential numbers, issuing dates, and verification links are shown only after verification and upload via the Admin Dashboard."
+        description="Verified certifications and professional training records. Credential numbers, issuing dates, and verification links are shown only once verified."
         breadcrumbs={[{ label: "Certifications" }]}
       />
 

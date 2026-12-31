@@ -27,7 +27,7 @@ export default async function JournalPage() {
       <section className="mx-auto max-w-4xl space-y-5 px-4 sm:px-6">
         {posts.length === 0 ? (
           <div className="card-surface rounded-3xl p-10 text-center text-sm text-[var(--text-secondary)]">
-            No published articles yet. Draft and publish posts from the Admin Dashboard.
+            No published articles yet. New notes will appear here once published.
           </div>
         ) : (
           posts.map((post) => (
