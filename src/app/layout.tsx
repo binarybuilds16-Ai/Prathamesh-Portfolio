@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@fontsource-variable/newsreader/wght.css";
@@ -8,6 +9,9 @@ import "./story.css";
 import { readStore } from "@/lib/cms-store";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { PageViewTracker } from "@/components/PageViewTracker";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { siteSettings, profile } = await readStore();
@@ -19,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: siteSettings.siteDescription,
     icons: { shortcut: "/icon.svg" },
     metadataBase: new URL(
-      siteSettings.canonicalBaseUrl || "https://prathameshsalunkhe.vercel.app",
+      siteSettings.canonicalBaseUrl || "https://prathamesh-portfolio-psi-swart.vercel.app",
     ),
     openGraph: {
       type: "website",
@@ -111,10 +115,12 @@ export default async function RootLayout({
           displayName={profile.displayName}
           navLinks={siteSettings.navLinks}
         />
+        <PageViewTracker />
         <main id="main-content" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <Footer profile={profile} />
+        <Analytics />
       </body>
     </html>
   );

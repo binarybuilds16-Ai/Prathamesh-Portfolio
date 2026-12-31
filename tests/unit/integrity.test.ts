@@ -115,4 +115,25 @@ describe("Security & Validation Helpers", () => {
     });
     expect(bad.success).toBe(false);
   });
+
+  it("formats BibTeX and APA citations cleanly", async () => {
+    const { formatApa, formatBibTex, bibFilename } = await import("@/lib/citations");
+    const ijps = INITIAL_SEED_DATA.publications.find(
+      (p) => p.doi === "10.5281/zenodo.18749504"
+    )!;
+    const bib = formatBibTex(ijps);
+    expect(bib).toContain("@article{");
+    expect(bib).toContain("doi = {10.5281/zenodo.18749504}");
+    expect(formatApa(ijps)).toContain("https://doi.org/10.5281/zenodo.18749504");
+    expect(bibFilename(ijps)).toMatch(/\.bib$/);
+  });
+
+  it("parses valid GitHub repository URLs safely", async () => {
+    const { parseGitHubRepoUrl } = await import("@/lib/github-stats");
+    expect(
+      parseGitHubRepoUrl("https://github.com/binarybuilds16-Ai/Prathamesh-Portfolio")
+    ).toEqual({ owner: "binarybuilds16-Ai", repo: "Prathamesh-Portfolio" });
+    expect(parseGitHubRepoUrl("https://evil.example/a/b")).toBeNull();
+    expect(parseGitHubRepoUrl("")).toBeNull();
+  });
 });

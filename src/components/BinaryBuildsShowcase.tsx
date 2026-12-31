@@ -1,6 +1,10 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, GitFork, Star } from "lucide-react";
 import type { TechProject } from "@/types/portfolio";
+import type { GitHubRepoStats } from "@/lib/github-stats";
 
 // Precomputed minimal geometric monogram motifs for Binary Builds products
 const GLYPHS: Record<string, string> = {
@@ -18,6 +22,25 @@ export function BinaryBuildsShowcase({
 }: {
   projects: TechProject[];
 }) {
+  const [repoStats, setRepoStats] = useState<Record<string, GitHubRepoStats>>({});
+
+  useEffect(() => {
+    const hasRepos = projects.some((p) => Boolean(p.githubUrl));
+    if (!hasRepos) return;
+    let active = true;
+    fetch("/api/github-stats")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { stats?: Record<string, GitHubRepoStats> } | null) => {
+        if (active && data?.stats) setRepoStats(data.stats);
+      })
+      .catch(() => {
+        // Non-fatal fallback
+      });
+    return () => {
+      active = false;
+    };
+  }, [projects]);
+
   return (
     <div className="space-y-4">
       <div className="grid gap-3.5 sm:grid-cols-2">
@@ -25,6 +48,14 @@ export function BinaryBuildsShowcase({
           const isReleased = p.status === "Released";
           const isWip = p.status === "In Progress";
           const path = GLYPHS[p.slug] ?? "M6 6h12v12H6z";
+          const stats = repoStats[p.id];
+          const updatedLabel = stats?.updatedAt
+            ? new Date(stats.updatedAt).toLocaleDateString("en-IN", {
+                month: "short",
+                year: "numeric",
+              })
+            : null;
+
           return (
             <Link
               key={p.id}
@@ -55,7 +86,7 @@ export function BinaryBuildsShowcase({
                         isReleased
                           ? "bg-[var(--success)]"
                           : isWip
-                            ? "bg-[var(--accent)]"
+                            ? "status-dot-live bg-[var(--accent)]"
                             : "bg-[var(--text-muted)]"
                       }`}
                     />
@@ -69,6 +100,21 @@ export function BinaryBuildsShowcase({
                 <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {p.tagline}
                 </p>
+
+                {stats && (
+                  <div className="mt-3 flex flex-wrap items-center gap-3 font-mono-label text-[10px] text-[var(--text-secondary)]">
+                    <span className="inline-flex items-center gap-1">
+                      <Star className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+                      {stats.stars}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <GitFork className="h-3 w-3" aria-hidden="true" />
+                      {stats.forks}
+                    </span>
+                    {stats.language && <span>{stats.language}</span>}
+                    {updatedLabel && <span>Updated {updatedLabel}</span>}
+                  </div>
+                )}
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3">
