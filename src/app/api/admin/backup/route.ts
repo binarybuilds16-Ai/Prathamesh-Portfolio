@@ -1,7 +1,42 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { readStore, writeStore } from "@/lib/cms-store";
+import { readStore, StorageUnavailableError, writeStore } from "@/lib/cms-store";
+import { isSameOriginRequest } from "@/lib/security";
+import {
+  activitySchema,
+  certificationSchema,
+  educationSchema,
+  experienceSchema,
+  galleryItemSchema,
+  journalPostSchema,
+  profileSchema,
+  publicationSchema,
+  researchSchema,
+  resumeVersionSchema,
+  siteSettingsSchema,
+  skillSchema,
+  techProjectSchema,
+} from "@/lib/validation";
 import type { CmsStore } from "@/types/portfolio";
+
+const backupSchema = z.object({
+  version: z.number().int().min(1).optional(),
+  updatedAt: z.string().optional(),
+  profile: profileSchema,
+  experiences: z.array(experienceSchema),
+  education: z.array(educationSchema),
+  researchProjects: z.array(researchSchema),
+  publications: z.array(publicationSchema),
+  certifications: z.array(certificationSchema),
+  skills: z.array(skillSchema),
+  techProjects: z.array(techProjectSchema),
+  activities: z.array(activitySchema),
+  galleryItems: z.array(galleryItemSchema),
+  journalPosts: z.array(journalPostSchema),
+  resumeVersions: z.array(resumeVersionSchema),
+  siteSettings: siteSettingsSchema,
+});
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -18,24 +53,43 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  let body: Partial<CmsStore>;
+  let body: unknown;
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON backup file." }, { status: 400 });
   }
 
-  if (!body.profile || !Array.isArray(body.experiences) || !Array.isArray(body.publications)) {
+  const parsed = backupSchema.safeParse(body);
+  if (!parsed.success) {
     return NextResponse.json(
-      { error: "Backup JSON is missing required portfolio sections." },
+      { error: parsed.error.issues[0]?.message || "Backup JSON failed schema validation." },
       { status: 400 }
     );
   }
 
-  const saved = await writeStore(body as CmsStore);
-  return NextResponse.json(saved);
+  const existing = await readStore();
+  const nextStore: CmsStore = {
+    ...existing,
+    ...parsed.data,
+    version: parsed.data.version ?? existing.version,
+    updatedAt: new Date().toISOString(),
+  };
+
+  try {
+    const saved = await writeStore(nextStore);
+    return NextResponse.json(saved);
+  } catch (error) {
+    if (error instanceof StorageUnavailableError) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
+    throw error;
+  }
 }

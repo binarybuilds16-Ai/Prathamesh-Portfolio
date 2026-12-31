@@ -1,4 +1,17 @@
+const MAX_BUCKETS = 1000;
 const buckets = new Map<string, { count: number; resetAt: number }>();
+
+function pruneExpired(now: number) {
+  for (const [key, entry] of buckets.entries()) {
+    if (entry.resetAt <= now) {
+      buckets.delete(key);
+    }
+  }
+  if (buckets.size >= MAX_BUCKETS) {
+    const oldestKey = buckets.keys().next().value;
+    if (oldestKey) buckets.delete(oldestKey);
+  }
+}
 
 export function checkRateLimit(
   key: string,
@@ -6,6 +19,10 @@ export function checkRateLimit(
   windowMs: number
 ): { allowed: boolean; remaining: number; retryAfterSeconds: number } {
   const now = Date.now();
+  if (buckets.size > MAX_BUCKETS / 2) {
+    pruneExpired(now);
+  }
+
   const entry = buckets.get(key);
 
   if (!entry || entry.resetAt <= now) {

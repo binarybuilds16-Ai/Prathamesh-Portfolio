@@ -6,10 +6,29 @@ import type { CmsCollectionKey, CmsStore, ContactEnquiry } from "@/types/portfol
 const STORE_DIR = path.join(process.cwd(), "data");
 const STORE_PATH = path.join(STORE_DIR, "cms-store.json");
 
+export class StorageUnavailableError extends Error {
+  constructor(
+    message = "Persistent storage is not configured on this serverless deployment. Connect Supabase PostgreSQL or email directly."
+  ) {
+    super(message);
+    this.name = "StorageUnavailableError";
+  }
+}
+
+export function getStorageMode(): "readonly-seed" | "local-json" {
+  return process.env.VERCEL === "1" ? "readonly-seed" : "local-json";
+}
+
+function isReadOnlyFsError(error: unknown): boolean {
+  const code = (error as { code?: string } | null)?.code;
+  return code === "EROFS" || code === "EACCES" || code === "EPERM";
+}
+
 async function ensureStoreFile(): Promise<void> {
   try {
     await fs.access(STORE_PATH);
   } catch {
+    if (getStorageMode() === "readonly-seed") return;
     await fs.mkdir(STORE_DIR, { recursive: true });
     await fs.writeFile(STORE_PATH, JSON.stringify(INITIAL_SEED_DATA, null, 2), "utf-8");
   }
@@ -39,15 +58,25 @@ export async function readStore(): Promise<CmsStore> {
 }
 
 export async function writeStore(store: CmsStore): Promise<CmsStore> {
-  await fs.mkdir(STORE_DIR, { recursive: true });
+  if (getStorageMode() === "readonly-seed") {
+    throw new StorageUnavailableError();
+  }
   const next: CmsStore = {
     ...store,
     updatedAt: new Date().toISOString(),
   };
-  const tmpPath = `${STORE_PATH}.${Date.now()}.tmp`;
-  await fs.writeFile(tmpPath, JSON.stringify(next, null, 2), "utf-8");
-  await fs.rename(tmpPath, STORE_PATH);
-  return next;
+  try {
+    await fs.mkdir(STORE_DIR, { recursive: true });
+    const tmpPath = `${STORE_PATH}.${Date.now()}.tmp`;
+    await fs.writeFile(tmpPath, JSON.stringify(next, null, 2), "utf-8");
+    await fs.rename(tmpPath, STORE_PATH);
+    return next;
+  } catch (error) {
+    if (isReadOnlyFsError(error)) {
+      throw new StorageUnavailableError();
+    }
+    throw error;
+  }
 }
 
 export async function upsertCollectionItem<K extends CmsCollectionKey>(
@@ -109,6 +138,7 @@ export async function addContactEnquiry(
 }
 
 export async function recordPageView(rawPath: string): Promise<void> {
+  if (getStorageMode() === "readonly-seed") return;
   const cleanPath = rawPath.split("?")[0].slice(0, 120) || "/";
   if (cleanPath.startsWith("/admin") || cleanPath.startsWith("/api")) return;
   try {

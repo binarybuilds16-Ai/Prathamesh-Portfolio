@@ -70,4 +70,49 @@ describe("Security & Validation Helpers", () => {
     });
     expect(spam.success).toBe(false);
   });
+
+  it("escapes dangerous characters in JSON-LD output", async () => {
+    const { safeJsonLd } = await import("@/lib/security");
+    const serialized = safeJsonLd({ title: "</script><script>alert(1)</script>&test" });
+    expect(serialized).not.toContain("</script>");
+    expect(serialized).toContain("\\u003c/script\\u003e");
+    expect(serialized).toContain("\\u0026");
+  });
+
+  it("blocks cross-origin state-changing requests", async () => {
+    const { isSameOriginRequest } = await import("@/lib/security");
+    const crossSite = new Request("https://prathamesh.example/api/contact", {
+      method: "POST",
+      headers: {
+        host: "prathamesh.example",
+        origin: "https://evil.example",
+      },
+    });
+    expect(isSameOriginRequest(crossSite)).toBe(false);
+
+    const sameSite = new Request("https://prathamesh.example/api/contact", {
+      method: "POST",
+      headers: {
+        host: "prathamesh.example",
+        origin: "https://prathamesh.example",
+        "sec-fetch-site": "same-origin",
+      },
+    });
+    expect(isSameOriginRequest(sameSite)).toBe(true);
+  });
+
+  it("rejects javascript: URLs inside siteSettingsSchema", async () => {
+    const { siteSettingsSchema } = await import("@/lib/validation");
+    const bad = siteSettingsSchema.safeParse({
+      siteTitle: "Test",
+      siteDescription: "Valid description text",
+      defaultTheme: "system",
+      accentColor: "#0066cc",
+      canonicalBaseUrl: "javascript:alert(1)",
+      seoOgImageUrl: "",
+      sectionVisibility: {},
+      navLinks: [{ label: "Home", href: "/", visible: true }],
+    });
+    expect(bad.success).toBe(false);
+  });
 });

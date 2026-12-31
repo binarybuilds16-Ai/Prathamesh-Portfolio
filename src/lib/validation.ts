@@ -199,6 +199,107 @@ export const journalPostSchema = z.object({
   published: z.boolean(),
 });
 
+export const skillSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  name: z.string().trim().min(1).max(120),
+  category: z.string().trim().min(1).max(80),
+  proficiency: z.enum(["Core", "Proficient", "Familiar", "Foundational"]),
+  description: z.string().trim().max(400).optional().or(z.literal("")),
+  domains: z.array(z.string().trim().min(1).max(80)),
+  sortOrder: z.number().int().min(0).max(9999),
+  published: z.boolean(),
+});
+
+export const activitySchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  title: z.string().trim().min(2).max(180),
+  organization: z.string().trim().min(2).max(180),
+  category: z.enum(["Volunteering", "Leadership", "Conference", "Webinar", "Workshop"]),
+  period: z.string().trim().min(2).max(80),
+  summary: z.string().trim().min(5).max(1000),
+  highlights: z.array(z.string().trim().min(1).max(400)),
+  sortOrder: z.number().int().min(0).max(9999),
+  published: z.boolean(),
+});
+
+export const galleryItemSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  title: z.string().trim().min(2).max(180),
+  category: z.enum(["Professional", "Academic", "Research", "Travel", "Personal"]),
+  caption: z.string().trim().max(400).optional().or(z.literal("")),
+  location: z.string().trim().max(120).optional().or(z.literal("")),
+  takenDate: z.string().trim().max(60).optional().or(z.literal("")),
+  imageUrl: safeUrlSchema.optional().or(z.literal("")),
+  altText: z.string().trim().min(2).max(240),
+  featured: z.boolean(),
+  sortOrder: z.number().int().min(0).max(9999),
+  published: z.boolean(),
+});
+
+export const resumeSectionKeySchema = z.enum([
+  "summary",
+  "experience",
+  "education",
+  "research",
+  "publications",
+  "certifications",
+  "skills",
+  "projects",
+  "activities",
+]);
+
+export const resumeVersionSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  name: z.string().trim().min(2).max(120),
+  variant: z.enum([
+    "complete",
+    "clinical-research",
+    "quality-assurance",
+    "regulatory-affairs",
+    "pharmacovigilance",
+    "clinical-data-management",
+    "academic-research",
+  ]),
+  description: z.string().trim().min(5).max(500),
+  isDefault: z.boolean(),
+  uploadedPdfUrl: safeUrlSchema.optional().or(z.literal("")),
+  sectionOrder: z.array(resumeSectionKeySchema),
+  hiddenSections: z.array(resumeSectionKeySchema),
+  summaryOverride: z.string().trim().max(1000).optional().or(z.literal("")),
+  versionLabel: z.string().trim().min(1).max(20),
+  published: z.boolean(),
+  updatedAt: z.string().trim().min(2).max(60),
+});
+
+export const siteSettingsSchema = z.object({
+  siteTitle: z.string().trim().min(2).max(140),
+  siteDescription: z.string().trim().min(5).max(320),
+  defaultTheme: z.enum(["system", "light", "dark"]),
+  accentColor: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/),
+  canonicalBaseUrl: safeUrlSchema,
+  seoOgImageUrl: safeUrlSchema.optional().or(z.literal("")),
+  sectionVisibility: z.record(z.string(), z.boolean()),
+  navLinks: z.array(
+    z.object({
+      label: z.string().trim().min(1).max(40),
+      href: safeUrlSchema,
+      visible: z.boolean(),
+    })
+  ),
+});
+
+export const orderedIdsSchema = z.object({
+  orderedIds: z.array(z.string().trim().min(1).max(80)).max(500),
+});
+
+export const enquiryPatchSchema = z.union([
+  z.object({ deleteEnquiryId: z.string().trim().min(1).max(80) }),
+  z.object({
+    enquiryId: z.string().trim().min(1).max(80),
+    status: z.enum(["new", "read", "replied", "archived"]),
+  }),
+]);
+
 export function sanitizeHref(url?: string | null): string | undefined {
   if (!url) return undefined;
   const trimmed = url.trim();

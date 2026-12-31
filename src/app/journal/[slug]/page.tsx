@@ -6,6 +6,7 @@ import { readStore } from "@/lib/cms-store";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
 import { MarkdownContent } from "@/components/MarkdownContent";
+import { safeJsonLd } from "@/lib/security";
 
 export async function generateMetadata({
   params,
@@ -54,7 +55,7 @@ export default async function JournalPostPage({
     <article className="pb-16">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }}
       />
       <PageHeader
         eyebrow={post.category}

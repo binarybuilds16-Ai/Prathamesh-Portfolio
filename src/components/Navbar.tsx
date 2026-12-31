@@ -99,7 +99,7 @@ export function Navbar({ displayName, navLinks }: NavbarProps) {
 
       <nav
         id="compact-navigation"
-        aria-label="Primary navigation"
+        aria-label="Mobile navigation"
         hidden={!open}
         className="border-t border-[var(--border)] bg-[var(--bg)] lg:hidden"
       >
