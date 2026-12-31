@@ -104,6 +104,9 @@ export function ContactForm() {
           <input
             id="name"
             type="text"
+            required
+            aria-required="true"
+            aria-invalid={Boolean(errors.name)}
             autoComplete="name"
             {...register("name")}
             className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
@@ -126,6 +129,9 @@ export function ContactForm() {
           <input
             id="email"
             type="email"
+            required
+            aria-required="true"
+            aria-invalid={Boolean(errors.email)}
             autoComplete="email"
             {...register("email")}
             className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
@@ -167,6 +173,9 @@ export function ContactForm() {
           <input
             id="subject"
             type="text"
+            required
+            aria-required="true"
+            aria-invalid={Boolean(errors.subject)}
             {...register("subject")}
             className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             placeholder="Opportunity, collaboration, enquiry"
@@ -189,6 +198,9 @@ export function ContactForm() {
         <textarea
           id="message"
           rows={5}
+          required
+          aria-required="true"
+          aria-invalid={Boolean(errors.message)}
           {...register("message")}
           className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           placeholder="Please avoid sharing confidential patient or proprietary trial data."

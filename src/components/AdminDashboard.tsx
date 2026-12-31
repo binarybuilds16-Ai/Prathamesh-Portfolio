@@ -326,6 +326,7 @@ export function AdminDashboard({
             </label>
             <input
               id="admin-password"
+              name="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -347,8 +348,8 @@ export function AdminDashboard({
             Sign in
           </button>
           <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
-            Set <code>ADMIN_PASSWORD</code> and <code>ADMIN_SESSION_SECRET</code>{" "}
-            in environment variables for production.
+            Protected owner workspace. Sessions are signed with HttpOnly cookies
+            and rate-limited.
           </p>
         </form>
       </div>

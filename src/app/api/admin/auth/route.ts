@@ -31,8 +31,7 @@ export async function POST(request: Request) {
   if (!isAdminAuthConfigured()) {
     return NextResponse.json(
       {
-        error:
-          "Admin authentication is not configured on this deployment. Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET in Vercel environment variables.",
+        error: "Admin authentication is not yet configured on this deployment.",
       },
       { status: 503 }
     );
